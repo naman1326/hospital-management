@@ -21,7 +21,32 @@ export default function Dashboard() {
     }).catch(() => setLoading(false))
   }, [])
 
-  if (loading) return <div className="loading">Loading dashboard...</div>
+  if (loading) return (
+    <div className="page-body">
+      <div className="stats-grid">
+        {[1, 2, 3, 4, 5].map(i => (
+          <div key={i} className="stat-card skeleton-card">
+            <div className="skeleton skeleton-title" style={{ height: '44px', marginBottom: '16px' }} />
+            <div className="skeleton skeleton-text" />
+            <div className="skeleton skeleton-text" style={{ width: '60%' }} />
+          </div>
+        ))}
+      </div>
+      <div className="dash-grid">
+        <div className="card skeleton-card">
+          <div className="skeleton skeleton-title" />
+          <div className="skeleton skeleton-text" />
+          <div className="skeleton skeleton-text" />
+          <div className="skeleton skeleton-text" />
+        </div>
+        <div className="card skeleton-card">
+          <div className="skeleton skeleton-title" />
+          <div className="skeleton skeleton-text" />
+          <div className="skeleton skeleton-text" />
+        </div>
+      </div>
+    </div>
+  )
 
   const { billStats, patients, doctors, appointments } = stats || {}
 
